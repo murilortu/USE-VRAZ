@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block title %}Pagamento Recusado{% endblock %}
+
+{% block content %}
+<style>
+  .erro-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .erro-icon {
+    width: 100px;
+    height: 100px;
+    background: #f44336;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 50px;
+    animation: shake 0.5s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+
+  .erro-container h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+  }
+
+  .erro-container p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .motivos {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .motivos h3 {
+    margin-bottom: 10px;
+    color: #856404;
+  }
+
+  .motivos ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .motivos li {
+    margin-bottom: 8px;
+    color: #856404;
+    font-size: 14px;
+  }
+
+  .motivos li:before {
+    content: "• ";
+    margin-right: 8px;
+  }
+
+  .btn-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .btn {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-family: var(--sans);
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: scale(1.05);
+  }
+
+  .btn-secondary {
+    background: #f0f0f0;
+    color: var(--dark);
+  }
+
+  .btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  .contato {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
+
+<div class="erro-container">
+  <div class="erro-icon">✕</div>
+  
+  <h1>Pagamento Recusado</h1>
+  <p>Infelizmente, o processamento do seu pagamento não foi bem-sucedido.</p>
+
+  <div class="motivos">
+    <h3>Motivos comuns:</h3>
+    <ul>
+      <li>Dados do cartão incorretos</li>
+      <li>Fundos insuficientes</li>
+      <li>Cartão bloqueado pelo banco</li>
+      <li>Limite de transações atingido</li>
+    </ul>
+  </div>
+
+  <div class="btn-grupo">
+    <a href="{% url 'pedidos:pagamento' pedido.id %}" class="btn btn-primary">
+      Tentar Novamente
+    </a>
+    <a href="{% url 'carrinho:detalhe' %}" class="btn btn-secondary">
+      Voltar ao Carrinho
+    </a>
+  </div>
+
+  <div class="contato">
+    <p>Precisa de ajuda? Entre em contato com nosso suporte:</p>
+    <p><strong>Email:</strong> suporte@use-vras.com.br</p>
+    <p><strong>WhatsApp:</strong> (11) 98765-4321</p>
+  </div>
+</div>
+{% endblock %}

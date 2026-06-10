@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Finalizar Pedido — Use-Vras{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+  <h1>Finalizar Pedido</h1>
+
+  {% for item in carrinho %}
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <h3 class="cart-item-name">{{ item.produto.nome }}</h3>
+        <p class="cart-item-price">R$ {{ item.preco }} × {{ item.quantidade }}</p>
+      </div>
+      <div style="font-family:var(--serif);font-size:20px;">R$ {{ item.preco_total }}</div>
+    </div>
+  {% endfor %}
+
+  <div class="cart-total">
+    <div class="cart-total-value">Total: R$ {{ carrinho.total }}</div>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn-primary">Confirmar Pedido</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

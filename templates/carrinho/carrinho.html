@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho — Use-Vras{% endblock %}
+
+{% block content %}
+
+<div style="background: var(--dark); padding: 60px 72px;">
+  <h1 style="font-family: var(--serif); font-size: 48px; font-weight: 300; color: #f0ece4;">Seu Carrinho</h1>
+</div>
+
+<div class="cart-page">
+  {% if request.session.carrinho %}
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 48px;">
+      <div>
+        <h2 style="font-family: var(--serif); font-size: 28px; font-weight: 300; margin-bottom: 32px; border-bottom: .5px solid #e8e4dc; padding-bottom: 16px;">
+          {{ request.session.carrinho|length }} item{{ request.session.carrinho|length|pluralize }}
+        </h2>
+        
+        {% for item in carrinho %}
+          <div class="cart-item">
+            <div style="width: 120px; height: 120px; background: #f5f3ef; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              {% if item.produto.foto_principal %}
+                <img src="{{ item.produto.foto_principal.url }}" alt="{{ item.produto.nome }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+              {% else %}
+                <div style="text-align: center; color: #888; font-size: 12px; font-weight: 500;">
+                  {{ item.produto.tema|title }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="cart-item-info">
+              <a href="{% url 'catalogo:produto_detalhe' item.produto.slug %}" style="text-decoration: none; color: inherit;">
+                <h3 class="cart-item-name">{{ item.produto.nome }}</h3>
+              </a>
+              <p class="cart-item-price">R$ {{ item.preco|floatformat:2 }}</p>
+              
+              <div style="display: flex; gap: 16px; align-items: center; margin-top: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px; border: .5px solid #ddd; border-radius: 4px; padding: 0 8px;">
+                  <span style="font-size: 13px; color: #666;">Qtd:</span>
+                  <span style="font-weight: 500; font-size: 14px; min-width: 20px;">{{ item.quantidade }}</span>
+                </div>
+                
+                <form method="post" action="{% url 'carrinho:remover' item.produto.id %}" style="display: inline;">
+                  {% csrf_token %}
+                  <button type="submit" style="background: none; border: none; color: #eb5757; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline;">
+                    Remover
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <p style="font-family: var(--serif); font-size: 24px; font-weight: 300;">
+                R$ {{ item.preco_total|floatformat:2 }}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- RESUMO -->
+      <div style="background: #f5f3ef; padding: 32px 24px; border-radius: 4px; height: fit-content;">
+        <h3 style="font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px;">Resumo do Pedido</h3>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 13px;">
+          <span>Subtotal</span>
+          <span>R$ {{ carrinho.total|floatformat:2 }}</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 13px;">
+          <span>Frete</span>
+          <span style="color: var(--gold); font-weight: 500;">Grátis</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 13px; border-bottom: .5px solid #ddd; padding-bottom: 12px;">
+          <span>Imposto</span>
+          <span>Incluído</span>
+        </div>
+
+        <div class="cart-total">
+          <div style="font-size: 11px; color: var(--muted); margin-bottom: 8px;">Total</div>
+          <div class="cart-total-value">R$ {{ carrinho.total|floatformat:2 }}</div>
+        </div>
+
+        <a href="{% url 'catalogo:catalogo' %}" class="btn-primary" style="display: block; text-align: center; margin-bottom: 12px;">Continuar Comprando</a>
+        <a href="{% url 'pedidos:criar' %}" class="btn-dark" style="display: block; text-align: center;">Ir para Checkout</a>
+      </div>
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 80px 24px;">
+      <p style="font-size: 18px; color: var(--muted); margin-bottom: 24px;">Seu carrinho está vazio</p>
+      <a href="{% url 'catalogo:catalogo' %}" class="btn-primary">Continuar Comprando</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — Use-Vras{% endblock %}
+
+{% block content %}
+<div style="background: var(--dark); padding: 60px 72px;">
+  <h1 style="font-family: var(--serif); font-size: 48px; font-weight: 300; color: #f0ece4;">Entrar</h1>
+</div>
+
+<div class="form-page">
+  {% if messages %}
+    <div style="margin-bottom: 24px;">
+      {% for message in messages %}
+        <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" style="background: #fff; padding: 32px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.08);">
+    {% csrf_token %}
+    
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="seu@email.com" value="{{ email }}" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn-primary" style="width:100%;margin-top:16px;">Entrar</button>
+  </form>
+
+  <p style="font-size:13px;color:var(--muted);margin-top:24px;text-align:center;">
+    Não tem conta? <a href="{% url 'contas:cadastro' %}" style="color:var(--gold);font-weight:500;">Cadastre-se</a>
+  </p>
+</div>
+{% endblock %}

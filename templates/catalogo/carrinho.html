@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho — Use-Vras{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+  <h1>Carrinho</h1>
+
+  {% for item in carrinho %}
+    <div class="cart-item">
+      <div class="product-img {{ item.produto.tema }}" style="width:80px;height:80px;min-width:80px;">
+        {% if item.produto.foto_principal %}
+          <img src="{{ item.produto.foto_principal.url }}" alt="{{ item.produto.nome }}">
+        {% endif %}
+      </div>
+      <div class="cart-item-info">
+        <h3 class="cart-item-name">{{ item.produto.nome }}</h3>
+        <p class="cart-item-price">R$ {{ item.preco }} × {{ item.quantidade }}</p>
+      </div>
+      <div style="font-family:var(--serif);font-size:20px;">
+        R$ {{ item.preco_total }}
+      </div>
+      <form method="post" action="{% url 'carrinho:remover' item.produto.id %}">
+        {% csrf_token %}
+        <button type="submit" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);">✕</button>
+      </form>
+    </div>
+  {% empty %}
+    <div style="text-align:center;padding:80px 0;">
+      <p style="font-family:var(--serif);font-size:32px;font-weight:300;margin-bottom:24px;">Seu carrinho está vazio</p>
+      <a href="{% url 'catalogo:catalogo' %}" class="btn-primary">Ver Catálogo</a>
+    </div>
+  {% endfor %}
+
+  {% if request.session.carrinho %}
+    <div class="cart-total">
+      <div class="cart-total-value">
+        Total: R$ {{ carrinho.total }}
+      </div>
+      <a href="{% url 'pedidos:criar' %}" class="btn-primary">Finalizar Pedido</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

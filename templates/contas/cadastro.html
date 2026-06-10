@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro — Use-Vras{% endblock %}
+
+{% block content %}
+<div style="background: var(--dark); padding: 60px 72px;">
+  <h1 style="font-family: var(--serif); font-size: 48px; font-weight: 300; color: #f0ece4;">Criar Conta</h1>
+</div>
+
+<div class="form-page">
+  {% if messages %}
+    <div style="margin-bottom: 24px;">
+      {% for message in messages %}
+        <div class="message {% if message.tags %}message-{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" style="background: #fff; padding: 32px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.08);">
+    {% csrf_token %}
+    
+    <div class="form-group">
+      <label>Nome de usuário</label>
+      <input type="text" name="username" placeholder="seu_usuario" value="{{ username }}" required>
+      <small style="color: var(--muted); font-size: 11px; margin-top: 4px; display: block;">Será usado para fazer login (sem espaços)</small>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="seu@email.com" value="{{ email }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+      <small style="color: var(--muted); font-size: 11px; margin-top: 4px; display: block;">Mínimo 6 caracteres</small>
+    </div>
+
+    <div class="form-group">
+      <label>Confirmar Senha</label>
+      <input type="password" name="password_confirm" placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn-primary" style="width:100%;margin-top:16px;">Criar Conta</button>
+  </form>
+
+  <p style="font-size:13px;color:var(--muted);margin-top:24px;text-align:center;">
+    Já tem conta? <a href="{% url 'contas:login' %}" style="color:var(--gold);font-weight:500;">Entrar</a>
+  </p>
+</div>
+{% endblock %}

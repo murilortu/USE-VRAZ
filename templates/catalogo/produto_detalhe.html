@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ produto.nome }} — Use-Vras{% endblock %}
+
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="{% url 'catalogo:home' %}">Início</a>
+  <span>›</span>
+  <a href="{% url 'catalogo:catalogo' %}">Catálogo</a>
+  <span>›</span>
+  <span class="current">{{ produto.nome }}</span>
+</div>
+
+<div class="product-detail">
+  <div class="product-detail-img">
+    {% if produto.badge %}
+      <span class="product-badge" style="position:absolute;top:32px;left:32px;">{{ produto.badge }}</span>
+    {% endif %}
+    {% if produto.foto_principal %}
+      <img src="{{ produto.foto_principal.url }}" alt="{{ produto.nome }}">
+    {% else %}
+      <div class="product-img {{ produto.tema }}" style="width:360px;height:360px;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <span style="font-family:var(--serif);font-size:18px;letter-spacing:.4em;color:#888;">USE-VRAS</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-detail-info">
+    <p class="product-detail-ref">Ref. {{ produto.referencia }}</p>
+    <h1 class="product-detail-name">{{ produto.nome }}</h1>
+
+    <div class="product-stars" style="margin-bottom:24px;">
+      ★★★★★ <span>({{ produto.avaliacoes }} avaliações)</span>
+    </div>
+
+    <div class="product-detail-price">
+      R$ {{ produto.preco|floatformat:2 }}
+      {% if produto.preco_antigo %}
+        <span class="product-old-price" style="font-size:18px;">R$ {{ produto.preco_antigo|floatformat:2 }}</span>
+      {% endif %}
+    </div>
+    <p class="product-detail-installments">
+      ou 3x de R$ {% widthratio produto.preco 3 1 %} sem juros
+    </p>
+
+    <p class="product-detail-desc">{{ produto.descricao }}</p>
+
+    {% if produto.cores.all %}
+      <p class="colors-label">Cores disponíveis</p>
+      <div class="colors-list">
+        {% for cor in produto.cores.all %}
+          <span class="color-tag">{{ cor.nome }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="product-actions">
+      <form method="post" action="{% url 'carrinho:adicionar' produto.id %}" style="flex:1;">
+        {% csrf_token %}
+        <input type="hidden" name="quantidade" value="1">
+        <button type="submit" class="btn-dark" style="width:100%;">Adicionar ao Carrinho</button>
+      </form>
+      <button class="btn-wishlist">♡</button>
+    </div>
+
+    <div class="product-guarantees">
+      <div class="guarantee"><span class="guarantee-icon">✓</span> Frete grátis</div>
+      <div class="guarantee"><span class="guarantee-icon">✓</span> 12 meses de garantia</div>
+      <div class="guarantee"><span class="guarantee-icon">✓</span> Troca em 30 dias</div>
+    </div>
+  </div>
+</div>
+
+{% if relacionados %}
+<div class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Você também pode gostar</span>
+    <h2 class="section-title">Produtos Relacionados</h2>
+  </div>
+  <div class="products-grid">
+    {% for p in relacionados %}
+      <a href="{% url 'catalogo:produto_detalhe' p.slug %}" class="product-card">
+        <div class="product-img {{ p.tema }}">
+          {% if p.foto_principal %}<img src="{{ p.foto_principal.url }}" alt="{{ p.nome }}">{% endif %}
+        </div>
+        <h3 class="product-name">{{ p.nome }}</h3>
+        <div class="product-stars">★★★★★ <span>({{ p.avaliacoes }})</span></div>
+        <span class="product-price">R$ {{ p.preco|floatformat:2 }}</span>
+        <div class="product-cta">Ver Detalhes →</div>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div style="padding:40px 72px;background:var(--light);border-top:.5px solid #e8e4dc;">
+  <a href="{% url 'catalogo:catalogo' %}" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);text-decoration:none;">← Ver todos os modelos</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil — Use-Vras{% endblock %}
+
+{% block content %}
+<div style="background: var(--dark); padding: 60px 72px;">
+  <h1 style="font-family: var(--serif); font-size: 48px; font-weight: 300; color: #f0ece4;">Bem-vindo!</h1>
+</div>
+
+<div class="form-page" style="max-width:720px;">
+  <div style="background: #f5f3ef; padding: 32px; border-radius: 4px; margin-bottom: 32px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <div style="width: 80px; height: 80px; background: var(--gold); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #fff; font-weight: 600;">
+        {{ user.username|first|upper }}
+      </div>
+      <h2 style="font-family: var(--serif); font-size: 32px; font-weight: 300; margin: 16px 0 8px;">{{ user.first_name|default:user.username }}</h2>
+      <p style="color: var(--muted); font-size: 13px;">{{ user.email }}</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px;">
+    <div style="background: #fff; padding: 24px; border: .5px solid #e8e4dc; border-radius: 4px;">
+      <span style="font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px;">Email</span>
+      <span style="font-size: 14px; display: block; word-break: break-all;">{{ user.email }}</span>
+    </div>
+
+    <div style="background: #fff; padding: 24px; border: .5px solid #e8e4dc; border-radius: 4px;">
+      <span style="font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px;">Membro desde</span>
+      <span style="font-size: 14px;">{{ user.date_joined|date:"d/m/Y" }}</span>
+    </div>
+
+    {% if user.telefone %}
+      <div style="background: #fff; padding: 24px; border: .5px solid #e8e4dc; border-radius: 4px;">
+        <span style="font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px;">Telefone</span>
+        <span style="font-size: 14px;">{{ user.telefone }}</span>
+      </div>
+    {% endif %}
+
+    {% if user.cpf %}
+      <div style="background: #fff; padding: 24px; border: .5px solid #e8e4dc; border-radius: 4px;">
+        <span style="font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px;">CPF</span>
+        <span style="font-size: 14px;">{{ user.cpf }}</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="border-top: .5px solid #e8e4dc; padding-top: 32px; margin-bottom: 32px;">
+    <h3 style="font-size: 14px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px;">Ações Rápidas</h3>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="{% url 'pedidos:lista' %}" class="btn-primary">Meus Pedidos</a>
+      <a href="{% url 'carrinho:detalhe' %}" class="btn-ghost">Meu Carrinho</a>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 12px; border-top: .5px solid #e8e4dc; padding-top: 32px;">
+    <form method="post" action="{% url 'contas:logout' %}" style="display: inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn-ghost">Sair da Conta</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

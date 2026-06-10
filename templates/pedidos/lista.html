@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Meus Pedidos — Use-Vras{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+  <h1>Meus Pedidos</h1>
+  {% for pedido in pedidos %}
+    <div style="background:#fff;padding:24px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <span style="font-family:var(--serif);font-size:20px;">Pedido #{{ pedido.id }}</span>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">{{ pedido.criado_em|date:"d/m/Y" }}</p>
+      </div>
+      <div style="text-align:center;">
+        <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;background:var(--dark);color:var(--gold-light);">{{ pedido.get_status_display }}</span>
+      </div>
+      <div>
+        <span style="font-family:var(--serif);font-size:20px;">R$ {{ pedido.total }}</span>
+      </div>
+      <a href="{% url 'pedidos:detalhe' pedido.id %}" class="btn-ghost" style="padding:10px 24px;">Ver Detalhes</a>
+    </div>
+  {% empty %}
+    <div style="text-align:center;padding:80px 0;">
+      <p style="font-family:var(--serif);font-size:32px;font-weight:300;margin-bottom:24px;">Nenhum pedido ainda</p>
+      <a href="{% url 'catalogo:catalogo' %}" class="btn-primary">Ver Catálogo</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

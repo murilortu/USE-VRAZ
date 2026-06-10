@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}Pagamento Pendente{% endblock %}
+
+{% block content %}
+<style>
+  .pendente-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .pendente-icon {
+    width: 100px;
+    height: 100px;
+    background: #ff9800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 50px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+
+  .pendente-container h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+  }
+
+  .pendente-container p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .alerta {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .alerta h3 {
+    margin-bottom: 10px;
+    color: #856404;
+  }
+
+  .alerta p {
+    margin: 0;
+    color: #856404;
+    font-size: 14px;
+  }
+
+  .btn-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .btn {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-family: var(--sans);
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: scale(1.05);
+  }
+
+  .btn-secondary {
+    background: #f0f0f0;
+    color: var(--dark);
+  }
+
+  .btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  .proximos-passos {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+    text-align: left;
+  }
+
+  .proximos-passos h3 {
+    margin-bottom: 15px;
+    color: var(--dark);
+  }
+
+  .passo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .passo-numero {
+    width: 24px;
+    height: 24px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+</style>
+
+<div class="pendente-container">
+  <div class="pendente-icon">⏳</div>
+  
+  <h1>Pagamento Pendente</h1>
+  <p>Seu pagamento está sendo processado. Isso pode levar alguns minutos.</p>
+
+  <div class="alerta">
+    <h3>Atenção!</h3>
+    <p>Não saia desta página nem feche o navegador enquanto o pagamento está sendo processado.</p>
+  </div>
+
+  <div class="proximos-passos">
+    <h3>Próximos passos:</h3>
+    <div class="passo">
+      <div class="passo-numero">1</div>
+      <span>Você receberá um email com a confirmação</span>
+    </div>
+    <div class="passo">
+      <div class="passo-numero">2</div>
+      <span>Seu pedido aparecerá na lista de pedidos</span>
+    </div>
+    <div class="passo">
+      <div class="passo-numero">3</div>
+      <span>Você será notificado quando o produto for enviado</span>
+    </div>
+  </div>
+
+  <div class="btn-grupo">
+    <a href="{% url 'pedidos:detalhe' pedido.id %}" class="btn btn-primary">
+      Ver Status do Pedido
+    </a>
+    <a href="{% url 'catalogo:home' %}" class="btn btn-secondary">
+      Voltar à Loja
+    </a>
+  </div>
+</div>
+{% endblock %}

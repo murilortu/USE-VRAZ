@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo — Use-Vras{% endblock %}
+
+{% block content %}
+
+<div class="catalog-header">
+  <a href="{% url 'catalogo:home' %}" style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-block;margin-bottom:32px;">← Voltar ao início</a>
+  <h1>Catálogo</h1>
+  <p style="font-size:13px;color:#666;line-height:1.8;">{{ produtos.count }} modelos disponíveis.</p>
+</div>
+
+<div class="catalog-filters">
+  <a href="{% url 'catalogo:catalogo' %}" class="filter-btn {% if not categoria_ativa %}active{% endif %}">Todos</a>
+  <a href="?categoria=lancamentos" class="filter-btn {% if categoria_ativa == 'lancamentos' %}active{% endif %}">Lançamentos</a>
+  <a href="?categoria=limitadas" class="filter-btn {% if categoria_ativa == 'limitadas' %}active{% endif %}">Edições Limitadas</a>
+</div>
+
+<div class="section">
+  <div class="products-grid">
+    {% for produto in produtos %}
+      <a href="{% url 'catalogo:produto_detalhe' produto.slug %}" class="product-card">
+        {% if produto.badge %}<span class="product-badge">{{ produto.badge }}</span>{% endif %}
+        <div class="product-img {{ produto.tema }}">
+          {% if produto.foto_principal %}
+            <img src="{{ produto.foto_principal.url }}" alt="{{ produto.nome }}">
+          {% endif %}
+        </div>
+        <p class="product-ref">{{ produto.referencia }}</p>
+        <h3 class="product-name">{{ produto.nome }}</h3>
+        <div class="product-stars">★★★★★ <span>({{ produto.avaliacoes }})</span></div>
+        <div>
+          <span class="product-price">R$ {{ produto.preco|floatformat:2 }}</span>
+          {% if produto.preco_antigo %}
+            <span class="product-old-price">R$ {{ produto.preco_antigo|floatformat:2 }}</span>
+          {% endif %}
+        </div>
+        <div class="product-cta">Ver Detalhes →</div>
+      </a>
+    {% empty %}
+      <p style="color:var(--muted);font-size:13px;grid-column:1/-1;">Nenhum produto cadastrado ainda. <a href="/admin" style="color:var(--gold);">Adicionar no Admin →</a></p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

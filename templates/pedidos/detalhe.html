@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Pedido #{{ pedido.id }} — Use-Vras{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+  <h1>Pedido #{{ pedido.id }}</h1>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:48px;">{{ pedido.criado_em|date:"d/m/Y H:i" }}</p>
+
+  {% for item in pedido.itens.all %}
+    <div class="cart-item">
+      <div class="product-img {{ item.produto.tema }}" style="width:80px;height:80px;min-width:80px;">
+        {% if item.produto.foto_principal %}
+          <img src="{{ item.produto.foto_principal.url }}" alt="{{ item.produto.nome }}">
+        {% endif %}
+      </div>
+      <div class="cart-item-info">
+        <h3 class="cart-item-name">{{ item.produto.nome }}</h3>
+        <p class="cart-item-price">R$ {{ item.preco }} × {{ item.quantidade }}</p>
+      </div>
+      <div style="font-family:var(--serif);font-size:20px;">R$ {{ item.subtotal }}</div>
+    </div>
+  {% endfor %}
+
+  <div class="cart-total">
+    <div class="cart-total-value">Total: R$ {{ pedido.total }}</div>
+    <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;background:var(--dark);color:var(--gold-light);">
+      {{ pedido.get_status_display }}
+    </span>
+  </div>
+</div>
+{% endblock %}

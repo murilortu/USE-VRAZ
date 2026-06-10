@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block title %}Pagamento Aprovado{% endblock %}
+
+{% block content %}
+<style>
+  .sucesso-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .sucesso-icon {
+    width: 100px;
+    height: 100px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 50px;
+    animation: scaleIn 0.5s ease;
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .sucesso-container h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+  }
+
+  .sucesso-container p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .pedido-info {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+
+  .info-linha {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .info-label {
+    color: var(--muted);
+  }
+
+  .info-valor {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .btn-grupo {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-family: var(--sans);
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: scale(1.05);
+  }
+
+  .btn-secondary {
+    background: #f0f0f0;
+    color: var(--dark);
+  }
+
+  .btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  .checklist {
+    text-align: left;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+
+  .checklist-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .checklist-icon {
+    color: #4CAF50;
+    font-weight: bold;
+  }
+</style>
+
+<div class="sucesso-container">
+  <div class="sucesso-icon">✓</div>
+  
+  <h1>Pagamento Aprovado!</h1>
+  <p>Seu pedido foi processado com sucesso. Você receberá um email de confirmação em breve.</p>
+
+  <div class="pedido-info">
+    <div class="info-linha">
+      <span class="info-label">Número do Pedido:</span>
+      <span class="info-valor">#{{ pedido.id }}</span>
+    </div>
+    <div class="info-linha">
+      <span class="info-label">Valor Total:</span>
+      <span class="info-valor">R$ {{ pedido.total|floatformat:2 }}</span>
+    </div>
+    <div class="info-linha">
+      <span class="info-label">Método de Pagamento:</span>
+      <span class="info-valor">{{ pedido.get_metodo_pagamento_display }}</span>
+    </div>
+    <div class="info-linha">
+      <span class="info-label">Status:</span>
+      <span class="info-valor" style="color: #4CAF50;">Pago</span>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-item">
+      <span class="checklist-icon">✓</span>
+      <span>Pagamento confirmado no MercadoPago</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">✓</span>
+      <span>Seu pedido foi registrado em nosso sistema</span>
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-icon">✓</span>
+      <span>Você receberá um email com os detalhes da entrega</span>
+    </div>
+  </div>
+
+  <div class="btn-grupo">
+    <a href="{% url 'pedidos:detalhe' pedido.id %}" class="btn btn-primary">Ver Pedido</a>
+    <a href="{% url 'catalogo:catalogo' %}" class="btn btn-secondary">Continuar Comprando</a>
+  </div>
+</div>
+{% endblock %}
